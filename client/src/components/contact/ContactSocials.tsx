@@ -51,17 +51,17 @@ const ContactSocials = () => {
   return (
     <section
       aria-labelledby="contact-socials-title"
-      className="bg-[#f4f3ef] py-20 text-[#111111] sm:py-24 lg:py-28"
+      className="bg-[#f4f3ef] py-20 text-[#351909] sm:py-24 lg:py-28"
     >
       <Container>
-        <div className="flex items-center justify-between gap-5 border-b border-[#111111]/15 pb-5">
+        <div className="flex items-center justify-between gap-5 border-b border-[#351909]/15 pb-5">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#111111]/35" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#111111]/45">
+            <span className="h-px w-8 bg-[#883F1E]" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
               En ligne
             </span>
           </div>
-          <span className="text-[10px] font-medium tracking-[0.16em] text-[#111111]/35">
+          <span className="text-[10px] font-medium tracking-[0.16em] text-[#351909]/75">
             02 / Contact
           </span>
         </div>
@@ -73,34 +73,34 @@ const ContactSocials = () => {
               className="max-w-[560px] text-[clamp(2.9rem,5.4vw,5.8rem)] font-semibold leading-[0.9] tracking-[-0.07em]"
             >
               Restons
-              <span className="block text-[#111111]/35">en lien.</span>
+              <span className="block text-[#351909]/75">en lien.</span>
             </h2>
-            <p className="mt-6 max-w-[380px] text-sm leading-7 text-[#111111]/55 sm:text-base sm:leading-8">
+            <p className="mt-6 max-w-[380px] text-sm leading-7 text-[#351909]/85 sm:text-base sm:leading-8">
               Retrouvez Manu sur vos plateformes habituelles pour découvrir son
               univers et poursuivre la conversation.
             </p>
           </div>
 
-          <ul className="border-t border-[#111111]/15">
+          <ul className="border-t border-[#351909]/15">
             {socialLinks.map((social) => (
               <li
                 key={social.platform}
-                className="border-b border-[#111111]/15"
+                className="border-b border-[#351909]/15"
               >
                 <a
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid min-h-24 grid-cols-[3rem_1fr_auto] items-center gap-3 py-4 transition-colors hover:text-[#111111]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111] sm:min-h-28 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-5"
+                  className="group grid min-h-24 grid-cols-[3rem_1fr_auto] items-center gap-3 py-4 transition-colors hover:text-[#883F1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909] sm:min-h-28 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-5"
                   aria-label={`Ouvrir le profil ${social.label} de Manu dans un nouvel onglet`}
                 >
-                  <span className="flex size-11 items-center justify-center rounded-full border border-[#111111]/10 bg-white/75 text-[#111111] transition-colors group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white sm:size-12">
+                  <span className="flex size-11 items-center justify-center rounded-full border border-[#351909]/15 bg-white/75 text-[#351909] transition-colors group-hover:border-[#351909] group-hover:bg-[#351909] group-hover:text-[#E6D2B9] sm:size-12">
                     <SocialIcon platform={social.platform} />
                   </span>
                   <span className="text-[clamp(1.65rem,3.2vw,3.4rem)] font-medium leading-none tracking-[-0.055em]">
                     {social.label}
                   </span>
-                  <span className="flex size-10 items-center justify-center rounded-full border border-[#111111]/20 transition-colors group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white sm:size-12">
+                  <span className="flex size-10 items-center justify-center rounded-full border border-[#351909]/25 transition-colors group-hover:border-[#351909] group-hover:bg-[#351909] group-hover:text-[#E6D2B9] sm:size-12">
                     <ArrowUpRight
                       aria-hidden="true"
                       size={19}

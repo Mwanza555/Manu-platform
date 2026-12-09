@@ -12,8 +12,8 @@ const NavLinks = () => {
           className={({ isActive }) =>
             `group relative py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors duration-300 ${
               isActive
-                ? "text-[#111111]"
-                : "text-[#111111]/50 hover:text-[#111111]"
+                ? "text-[#883F1E]"
+                : "text-[#351909] hover:text-[#883F1E]"
             }`
           }
         >
@@ -22,7 +22,7 @@ const NavLinks = () => {
               <span>{item.label}</span>
 
               <span
-                className={`absolute -bottom-0.5 left-0 h-px bg-[#111111] transition-all duration-300 ${
+                className={`absolute -bottom-0.5 left-0 h-px bg-[#883F1E] transition-all duration-300 ${
                   isActive
                     ? "w-full"
                     : "w-0 group-hover:w-full"
@@ -30,7 +30,7 @@ const NavLinks = () => {
               />
 
               {isActive && (
-                <span className="absolute -right-1 -top-0.5 size-1 rounded-full bg-[#111111]" />
+                <span className="absolute -right-1 -top-0.5 size-1 rounded-full bg-[#883F1E]" />
               )}
             </>
           )}

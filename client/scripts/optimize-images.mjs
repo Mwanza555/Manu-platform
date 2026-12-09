@@ -1,4 +1,4 @@
-import { mkdir, rm, stat } from "node:fs/promises";
+import { mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,7 +25,11 @@ const imageGroups = [
     directory: "profile",
     kind: "photo",
     widths: [480, 768, 960],
-    images: [["manu.PNG", "manu"]],
+    images: [
+      ["manu.PNG", "manu"],
+      ["PNG 1.png", "manu-home"],
+      ["POUR SITE.png", "manu-about"],
+    ],
   },
   {
     directory: "brand",
@@ -76,9 +80,6 @@ const encoders = {
 };
 
 const formatBytes = (bytes) => `${(bytes / 1024).toFixed(1)} KiB`;
-
-await rm(outputDirectory, { recursive: true, force: true });
-await mkdir(outputDirectory, { recursive: true });
 
 const generatedFiles = [];
 

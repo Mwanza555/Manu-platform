@@ -14,8 +14,8 @@ const Navbar = () => {
         <nav
           className={`pointer-events-auto relative mx-auto flex h-[64px] items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:h-[68px] sm:px-5 ${
             isScrolled
-              ? "border border-white/75 bg-white/90 shadow-[0_18px_55px_rgba(17,17,17,0.12)] backdrop-blur-2xl"
-              : "border border-white/70 bg-white/85 shadow-[0_10px_35px_rgba(17,17,17,0.08)] backdrop-blur-xl"
+              ? "border border-[#351909]/20 bg-[#E6D2B9]/95 shadow-[0_18px_55px_rgba(53,25,9,0.12)] backdrop-blur-2xl"
+              : "border border-[#351909]/10 bg-[#E6D2B9] shadow-[0_10px_35px_rgba(53,25,9,0.08)] backdrop-blur-xl"
           }`}
         >
           <NavLogo />

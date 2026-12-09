@@ -27,7 +27,7 @@ const AboutPrinciples = () => {
   return (
     <section
       id="principes"
-      className="scroll-mt-20 overflow-hidden bg-[#e9e8e3] px-3 py-20 text-[#111111] sm:px-4 sm:py-24 md:py-28"
+      className="scroll-mt-20 overflow-hidden bg-[color-mix(in_srgb,#E6D2B9_92%,#883F1E)] px-3 py-20 text-[#351909] sm:px-4 sm:py-24 md:py-28"
     >
       <Container>
         <motion.div
@@ -39,30 +39,30 @@ const AboutPrinciples = () => {
         >
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#111111]/30" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#111111]/45">
+              <span className="h-px w-8 bg-[#351909]/30" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
                 Les principes
               </span>
             </div>
 
             <h2 className="mt-6 max-w-4xl text-[clamp(3.1rem,6vw,6.5rem)] font-semibold leading-[0.88] tracking-[-0.07em]">
               Ce qui guide
-              <span className="block text-[#111111]/32">chaque projet.</span>
+              <span className="block text-[#883F1E]">chaque projet.</span>
             </h2>
           </div>
 
           <div className="max-w-sm md:pb-2 md:text-right">
-            <span className="text-[10px] font-medium tracking-[0.18em] text-[#111111]/30">
+            <span className="text-[10px] font-medium tracking-[0.18em] text-[#883F1E]">
               04
             </span>
-            <p className="mt-5 text-sm leading-7 text-[#111111]/52">
+            <p className="mt-5 text-sm leading-7 text-[#351909]">
               Trois repères pour transformer une intuition en une direction
               visuelle solide, compréhensible et capable de durer.
             </p>
           </div>
         </motion.div>
 
-        <div className="mt-14 border-t border-[#111111]/14 md:mt-16">
+        <div className="mt-14 border-t border-[#351909]/14 md:mt-16">
           {principles.map((principle, index) => (
             <motion.article
               key={principle.number}
@@ -74,9 +74,9 @@ const AboutPrinciples = () => {
                 delay: index * 0.06,
                 ease: "easeOut",
               }}
-              className="group grid gap-5 border-b border-[#111111]/14 py-8 transition-colors duration-500 sm:py-9 md:grid-cols-[72px_1fr_0.72fr] md:items-center md:gap-8 md:hover:bg-white/25"
+              className="group grid gap-5 border-b border-[#351909]/14 py-8 transition-colors duration-500 sm:py-9 md:grid-cols-[72px_1fr_0.72fr] md:items-center md:gap-8 md:hover:bg-[#E6D2B9]/25"
             >
-              <span className="text-[10px] font-semibold tracking-[0.2em] text-[#111111]/30">
+              <span className="text-[10px] font-semibold tracking-[0.2em] text-[#883F1E]">
                 {principle.number}
               </span>
 
@@ -84,14 +84,14 @@ const AboutPrinciples = () => {
                 {principle.title}
               </h3>
 
-              <p className="max-w-md text-sm leading-7 text-[#111111]/52 md:justify-self-end md:text-base md:leading-8">
+              <p className="max-w-md text-sm leading-7 text-[#351909] md:justify-self-end md:text-base md:leading-8">
                 {principle.description}
               </p>
             </motion.article>
           ))}
         </div>
 
-        <p className="mt-7 text-right text-[10px] font-semibold uppercase tracking-[0.18em] text-[#111111]/35">
+        <p className="mt-7 text-right text-[10px] font-semibold uppercase tracking-[0.18em] text-[#883F1E]">
           Penser juste avant de produire plus.
         </p>
       </Container>

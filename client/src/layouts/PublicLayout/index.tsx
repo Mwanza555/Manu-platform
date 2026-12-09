@@ -1,15 +1,16 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 
 import Navbar from "../../components/navigation/Navbar";
 
-const PublicLayout = () => {
+const PublicLayout = ({ loading = false }: { loading?: boolean }) => {
   return (
     <>
       <Navbar />
 
       <main className="pt-20">
-        <Outlet />
+        {loading ? <div className="min-h-[100svh] bg-[#f4f3ef]" /> : <Outlet />}
       </main>
+      {!loading && <ScrollRestoration />}
     </>
   );
 };

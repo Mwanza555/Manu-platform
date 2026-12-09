@@ -133,18 +133,18 @@ const HomePortfolio = () => {
   return (
     <section
       id="portfolio"
-      className="scroll-mt-24 overflow-hidden bg-[#f4f3f0] py-16 text-[#111111] sm:py-20 md:py-24"
+      className="scroll-mt-24 overflow-hidden bg-[#E6D2B9] py-16 text-[#351909] sm:py-20 md:py-24"
     >
       <Container>
         <div className="flex items-center justify-between gap-5">
           <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#111111]/30" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#111111]/45">
+            <span className="h-px w-8 bg-[#351909]/30" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
               Portfolio
             </span>
           </div>
 
-          <span className="text-[10px] font-medium tracking-[0.16em] text-[#111111]/35">
+          <span className="text-[10px] font-medium tracking-[0.16em] text-[#883F1E]">
             {activeItem.id} / {String(galleryItems.length).padStart(2, "0")}
           </span>
         </div>
@@ -162,13 +162,13 @@ const HomePortfolio = () => {
               }}
               className="text-center"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#111111]/40">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
                 {activeItem.subtitle}
               </p>
               <h2 className="mx-auto mt-3 max-w-4xl text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.065em]">
                 {activeItem.title}
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#111111]/48 sm:text-[15px]">
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#351909] sm:text-[15px]">
                 {activeItem.description}
               </p>
             </motion.div>
@@ -213,7 +213,7 @@ const HomePortfolio = () => {
               key={item.id}
               layout={!reduceMotion}
               aria-hidden={!isActive}
-              className={`absolute -translate-x-1/2 overflow-hidden rounded-[24px] bg-[#deddda] shadow-[0_24px_70px_rgba(17,17,17,0.12)] transition-all ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${cardPositions[position]} ${
+              className={`absolute -translate-x-1/2 overflow-hidden rounded-[24px] bg-[#E6D2B9] shadow-[0_24px_70px_rgba(53,25,9,0.12)] transition-all ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${cardPositions[position]} ${
                 isActive
                   ? "z-30 duration-700"
                   : Math.abs(position) === 1
@@ -246,13 +246,13 @@ const HomePortfolio = () => {
       </motion.div>
 
       <Container>
-        <div className="mt-4 flex flex-col items-center justify-between gap-7 border-t border-[#111111]/10 pt-6 sm:flex-row">
+        <div className="mt-4 flex flex-col items-center justify-between gap-7 border-t border-[#351909]/10 pt-6 sm:flex-row">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={previousItem}
               aria-label="Projet précédent"
-              className="flex size-12 items-center justify-center rounded-full border border-[#111111]/15 text-[#111111]/65 transition-all duration-300 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+              className="flex size-12 items-center justify-center rounded-full border border-[#351909]/55 text-[#351909] transition-all duration-300 hover:border-[#351909] hover:bg-[#351909] hover:text-[#E6D2B9]"
             >
               <ArrowLeft size={18} strokeWidth={1.6} />
             </button>
@@ -260,7 +260,7 @@ const HomePortfolio = () => {
               type="button"
               onClick={nextItem}
               aria-label="Projet suivant"
-              className="flex size-12 items-center justify-center rounded-full border border-[#111111]/15 text-[#111111]/65 transition-all duration-300 hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+              className="flex size-12 items-center justify-center rounded-full border border-[#351909]/55 text-[#351909] transition-all duration-300 hover:border-[#351909] hover:bg-[#351909] hover:text-[#E6D2B9]"
             >
               <ArrowRight size={18} strokeWidth={1.6} />
             </button>
@@ -270,7 +270,7 @@ const HomePortfolio = () => {
             to="/portfolio"
             className="group inline-flex items-center gap-3 text-sm font-semibold"
           >
-            <span className="border-b border-[#111111]/25 pb-1 transition-colors group-hover:border-[#111111]">
+            <span className="border-b border-[#883F1E] pb-1 transition-colors group-hover:border-[#351909]">
               Voir tout le portfolio
             </span>
             <ArrowUpRight
@@ -321,7 +321,7 @@ const GalleryImage = ({
         <span className="absolute left-5 top-5 text-[10px] font-semibold tracking-[0.2em] text-white/75 drop-shadow-sm">
           {item.id}
         </span>
-        <span className="absolute bottom-5 right-5 flex size-11 items-center justify-center rounded-full bg-white/92 text-[#111111] shadow-sm backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+        <span className="absolute bottom-5 right-5 flex size-11 items-center justify-center rounded-full bg-[#E6D2B9]/92 text-[#351909] shadow-sm backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
           <ArrowUpRight size={18} strokeWidth={1.7} />
         </span>
       </>

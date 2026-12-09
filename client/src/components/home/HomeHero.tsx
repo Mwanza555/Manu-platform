@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import { homeHero } from "../../data";
-import ResponsiveImage from "../ui/ResponsiveImage";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
@@ -13,37 +12,25 @@ const HomeHero = () => {
   const titleParts = homeHero.title.split(homeHero.accentWord);
 
   return (
-    <section className="-mt-20 min-h-[100svh] w-full overflow-hidden bg-[#111111] text-white">
+    <section className="-mt-20 min-h-[100svh] w-full overflow-hidden bg-[#351909] text-[#E6D2B9]">
       <div className="relative flex min-h-[100svh] w-full items-center overflow-hidden px-6 pb-8 pt-28 sm:px-8 sm:pb-10 sm:pt-32 md:px-12 lg:px-16">
         {/* Logo en arrière-plan */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
         >
-          <ResponsiveImage
-            basePath="/media/brand/manu-sans-titre-b"
-            widths={[96, 512, 1200]}
-            sizes="(min-width: 1134px) 850px, 75vw"
-            alt=""
-            width={1200}
-            height={1309}
-            loading="eager"
-            fetchPriority="high"
-            pictureClassName="block w-[75%] max-w-[850px]"
-            className="h-auto w-full select-none object-contain opacity-[0.125] grayscale"
-          />
         </div>
 
         {/* Lumière très subtile */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-[15%] top-1/2 h-[55vw] max-h-[700px] w-[55vw] max-w-[700px] -translate-y-1/2 rounded-full bg-white/[0.025] blur-[100px]"
+          className="pointer-events-none absolute -right-[15%] top-1/2 h-[55vw] max-h-[700px] w-[55vw] max-w-[700px] -translate-y-1/2 rounded-full bg-[#E6D2B9]/[0.025] blur-[100px]"
         />
 
         {/* Fine ligne décorative */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-[8%] top-0 h-full w-px bg-white/[0.055]"
+          className="pointer-events-none absolute left-[8%] top-0 h-full w-px bg-[#E6D2B9]/[0.055]"
         />
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
@@ -61,19 +48,19 @@ const HomeHero = () => {
             <h1 className="max-w-4xl text-[clamp(3.7rem,8vw,8.5rem)] font-semibold leading-[0.83] tracking-[-0.075em]">
               {titleParts[0]}
 
-              <span className="text-white/38">{homeHero.accentWord}</span>
+              <span className="text-[#E6D2B9]/65">{homeHero.accentWord}</span>
 
               {titleParts[1]}
             </h1>
 
-            <p className="mt-7 max-w-[460px] text-sm leading-7 text-white/55 md:text-base md:leading-8">
+            <p className="mt-7 max-w-[460px] text-sm leading-7 text-[#E6D2B9]/85 md:text-base md:leading-8">
               {homeHero.description}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 to={homeHero.primaryCta.href}
-                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-white px-6 text-sm font-semibold text-[#111111] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90"
+                className="group inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-[#E6D2B9] px-6 text-sm font-semibold text-[#351909] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E6D2B9]/90"
               >
                 {homeHero.primaryCta.label}
 
@@ -82,7 +69,7 @@ const HomeHero = () => {
 
               <Link
                 to={homeHero.secondaryCta.href}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-6 text-sm font-medium text-white/65 transition-all duration-300 hover:border-white/30 hover:bg-white/[0.05] hover:text-white"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#E6D2B9]/55 px-6 text-sm font-medium text-[#E6D2B9]/85 transition-all duration-300 hover:border-[#E6D2B9] hover:bg-[#E6D2B9]/[0.05] hover:text-[#E6D2B9]"
               >
                 {homeHero.secondaryCta.label}
               </Link>
@@ -101,33 +88,33 @@ const HomeHero = () => {
             className="relative mx-auto h-[260px] w-full max-w-[470px] sm:h-[320px] md:h-[390px] lg:h-[450px]"
           >
             {/* Numéro discret */}
-            <span className="absolute right-[5%] top-[8%] text-[5rem] font-light leading-none tracking-[-0.08em] text-white/[0.08] sm:text-[7rem]">
+            <span className="absolute right-[5%] top-[8%] text-[5rem] font-light leading-none tracking-[-0.08em] text-[#E6D2B9]/[0.08] sm:text-[7rem]">
               01
             </span>
 
             {/* Carte glassmorphism */}
-            <div className="absolute bottom-[4%] right-0 w-[220px] rounded-[20px] border border-white/[0.16] bg-white/[0.075] p-5 shadow-[0_25px_70px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:w-[250px] sm:p-6">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+            <div className="absolute bottom-[4%] right-0 w-[220px] rounded-[20px] border border-[#E6D2B9]/[0.16] bg-[#E6D2B9]/[0.075] p-5 shadow-[0_25px_70px_rgba(53,25,9,0.3)] backdrop-blur-xl sm:w-[250px] sm:p-6">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#E6D2B9]/85">
                 Brand Designer
               </p>
 
               <p className="mt-7 text-2xl font-medium leading-[0.95] tracking-[-0.05em] sm:text-3xl">
                 Design
                 <br />
-                <span className="text-white/40">with purpose.</span>
+                <span className="text-[#E6D2B9]/85">with purpose.</span>
               </p>
 
-              <div className="my-5 h-px bg-white/10" />
+              <div className="my-5 h-px bg-[#E6D2B9]/10" />
 
               <div className="flex items-center justify-between">
-                <span className="text-[9px] uppercase tracking-[0.15em] text-white/35">
+                <span className="text-[9px] uppercase tracking-[0.15em] text-[#E6D2B9]/85">
                   Kinshasa — RDC
                 </span>
               </div>
             </div>
 
             {/* Petit label */}
-            <span className="absolute bottom-[7%] left-[4%] text-[9px] font-medium uppercase tracking-[0.18em] text-white/30">
+            <span className="absolute bottom-[7%] left-[4%] text-[9px] font-medium uppercase tracking-[0.18em] text-[#E6D2B9]/85">
               Identité Visuelle
             </span>
           </motion.div>

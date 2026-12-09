@@ -15,7 +15,7 @@ const MobileMenu = () => {
         aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="relative z-50 flex size-11 items-center justify-center rounded-full border border-[#111111]/10 bg-white text-[#111111] transition-all duration-300 hover:bg-[#111111] hover:text-white"
+        className="relative z-50 flex size-11 items-center justify-center rounded-full border border-[#351909]/55 bg-[#E6D2B9] text-[#351909] transition-all duration-300 hover:bg-[#351909] hover:text-[#E6D2B9]"
       >
         {open ? (
           <X size={18} strokeWidth={1.7} />
@@ -25,7 +25,7 @@ const MobileMenu = () => {
       </button>
 
       {open && (
-        <div className="fixed left-1/2 top-[72px] z-40 w-[calc(100vw-2rem)] max-w-[360px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[#111111]/10 bg-[#f4f3ef]/95 shadow-[0_25px_70px_rgba(17,17,17,0.12)] backdrop-blur-xl">
+        <div className="fixed left-1/2 top-[72px] z-40 w-[calc(100vw-2rem)] max-w-[360px] -translate-x-1/2 overflow-hidden rounded-2xl border border-[#351909]/20 bg-[#E6D2B9] shadow-[0_25px_70px_rgba(53,25,9,0.12)] backdrop-blur-xl">
           <div className="p-3">
             {/* <div className="border-b border-[#111111]/10 px-3 pb-4 pt-2">
               <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#111111]/35">
@@ -43,8 +43,8 @@ const MobileMenu = () => {
                     className={({ isActive }) =>
                       `group flex items-center justify-between rounded-xl px-3 py-3.5 text-sm transition-all duration-200 ${
                         isActive
-                          ? "bg-[#111111] text-white"
-                          : "text-[#111111]/65 hover:bg-[#111111]/[0.05] hover:text-[#111111]"
+                          ? "bg-[#883F1E] text-[#E6D2B9]"
+                          : "text-[#351909] hover:bg-[#351909]/[0.05] hover:text-[#351909]"
                       }`
                     }
                   >
@@ -68,15 +68,15 @@ const MobileMenu = () => {
               ))}
             </ul>
 
-            <div className="border-t border-[#111111]/10 p-2 pt-4">
+            <div className="border-t border-[#351909]/20 p-2 pt-4">
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}
-                className="group flex min-h-12 items-center justify-between rounded-xl bg-[#111111] px-4 text-sm font-semibold text-white"
+                className="group flex min-h-12 items-center justify-between rounded-xl bg-[#351909] px-4 text-sm font-semibold text-[#E6D2B9]"
               >
                 <span>Parlons de votre projet</span>
 
-                <span className="flex size-7 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-300 group-hover:rotate-45">
+                <span className="flex size-7 items-center justify-center rounded-full bg-[#E6D2B9] text-[#351909] transition-transform duration-300 group-hover:rotate-45">
                   <ResponsiveImage
                     basePath="/media/brand/manu-sans-titre-n"
                     widths={[96, 512, 1200]}

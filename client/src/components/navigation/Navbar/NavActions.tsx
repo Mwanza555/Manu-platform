@@ -6,11 +6,11 @@ const NavActions = () => {
   return (
     <Link
       to="/contact"
-      className="group inline-flex h-11 items-center gap-3 rounded-full bg-[#111111] pl-5 pr-2 text-[12px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(17,17,17,0.18)]"
+      className="group inline-flex h-11 items-center gap-3 rounded-full bg-[#351909] pl-5 pr-2 text-[12px] font-semibold text-[#E6D2B9] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(53,25,9,0.18)]"
     >
       <span>Parlons de votre projet</span>
 
-      <span className="flex size-7 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-300 group-hover:rotate-45">
+      <span className="flex size-7 items-center justify-center rounded-full bg-[#E6D2B9] text-[#351909] transition-transform duration-300 group-hover:rotate-45">
         <ResponsiveImage
           basePath="/media/brand/manu-sans-titre-n"
           widths={[96, 512, 1200]}

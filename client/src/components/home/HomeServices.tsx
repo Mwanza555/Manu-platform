@@ -54,15 +54,15 @@ const HomeServices = () => {
   };
 
   return (
-    <section className="overflow-hidden bg-[#111111] px-3 py-14 text-white sm:px-4 sm:py-16 md:py-20">
+    <section className="overflow-hidden bg-[#351909] px-3 py-14 text-[#E6D2B9] sm:px-4 sm:py-16 md:py-20">
       <Container>
         {/* En-tête */}
         <div className="mb-7 flex flex-col justify-between gap-5 md:mb-8 md:flex-row md:items-end">
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-white/30" />
+              <span className="h-px w-8 bg-[#E6D2B9]/30" />
 
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6D2B9]/85">
                 Services
               </span>
             </div>
@@ -70,11 +70,11 @@ const HomeServices = () => {
             <h2 className="mt-4 max-w-2xl text-[clamp(2.7rem,5.5vw,5.5rem)] font-semibold leading-[0.88] tracking-[-0.07em]">
               Ce que nous pouvons
               <br />
-              <span className="text-white/35">construire ensemble.</span>
+              <span className="text-[#E6D2B9]/65">construire ensemble.</span>
             </h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-7 text-white/45 md:text-right">
+          <p className="max-w-sm text-sm leading-7 text-[#E6D2B9]/85 md:text-right">
             Une offre pensée pour rendre votre marque plus claire, plus
             cohérente et plus reconnaissable à chaque point de contact.
           </p>
@@ -85,7 +85,7 @@ const HomeServices = () => {
           {/* Ligne décorative */}
           <div
             aria-hidden="true"
-            className="absolute left-0 top-1/2 hidden h-px w-full bg-white/[0.07] md:block"
+            className="absolute left-0 top-1/2 hidden h-px w-full bg-[#E6D2B9]/[0.07] md:block"
           />
 
           <div className="relative mx-auto flex min-h-[370px] max-w-[1050px] items-center justify-center sm:min-h-[390px]">
@@ -95,7 +95,7 @@ const HomeServices = () => {
               initial={{ opacity: 0, x: -60, scale: 0.8 }}
               animate={{ opacity: 0.16, x: -285, scale: 0.7 }}
               transition={{ duration: 0.55, ease: "easeInOut" }}
-              className="absolute hidden h-[300px] w-[215px] overflow-hidden rounded-[22px] border border-white/10 md:block"
+              className="absolute hidden h-[300px] w-[215px] overflow-hidden rounded-[22px] border border-[#E6D2B9]/10 md:block"
             >
               <ResponsiveImage
                 basePath={
@@ -140,7 +140,7 @@ const HomeServices = () => {
                 }}
                 className="relative z-20 w-full max-w-[680px]"
               >
-                <div className="grid overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.035] shadow-[0_25px_70px_rgba(0,0,0,0.22)] backdrop-blur-xl md:grid-cols-[0.9fr_1.1fr]">
+                <div className="grid overflow-hidden rounded-[24px] border border-[#E6D2B9]/10 bg-[#E6D2B9]/[0.035] shadow-[0_25px_70px_rgba(53,25,9,0.22)] backdrop-blur-xl md:grid-cols-[0.9fr_1.1fr]">
                   {/* Image */}
                   <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[360px]">
                     <motion.div
@@ -173,7 +173,7 @@ const HomeServices = () => {
                   {/* Texte */}
                   <div className="flex flex-col justify-between p-6 sm:p-8 md:p-9">
                     <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6D2B9]/85">
                         Ce que je fais
                       </span>
 
@@ -181,7 +181,7 @@ const HomeServices = () => {
                         {currentService.title}
                       </h3>
 
-                      <p className="mt-6 max-w-md text-sm leading-7 text-white/45 md:text-[15px] md:leading-7">
+                      <p className="mt-6 max-w-md text-sm leading-7 text-[#E6D2B9]/85 md:text-[15px] md:leading-7">
                         {currentService.description}
                       </p>
                     </div>
@@ -190,7 +190,7 @@ const HomeServices = () => {
                       to="/contact"
                       className="group mt-7 inline-flex w-fit items-center gap-3 text-sm font-semibold"
                     >
-                      <span className="border-b border-white/25 pb-1 transition-colors group-hover:border-white">
+                      <span className="border-b border-[#E6D2B9]/25 pb-1 transition-colors group-hover:border-[#E6D2B9]">
                         Discuter de ce besoin
                       </span>
                     </Link>
@@ -205,7 +205,7 @@ const HomeServices = () => {
               initial={{ opacity: 0, x: 60, scale: 0.8 }}
               animate={{ opacity: 0.16, x: 285, scale: 0.7 }}
               transition={{ duration: 0.55, ease: "easeInOut" }}
-              className="absolute hidden h-[300px] w-[215px] overflow-hidden rounded-[22px] border border-white/10 md:block"
+              className="absolute hidden h-[300px] w-[215px] overflow-hidden rounded-[22px] border border-[#E6D2B9]/10 md:block"
             >
               <ResponsiveImage
                 basePath={
@@ -227,13 +227,13 @@ const HomeServices = () => {
           </div>
 
           {/* Contrôles */}
-          <div className="relative z-30 mt-3 flex items-center justify-between border-t border-white/10 pt-3">
+          <div className="relative z-30 mt-3 flex items-center justify-between border-t border-[#E6D2B9]/10 pt-3">
             <div className="flex items-center gap-2">
               <span className="text-xl font-medium tracking-[-0.04em]">
                 {currentService.number}
               </span>
 
-              <span className="text-xs text-white/25">/ 04</span>
+              <span className="text-xs text-[#E6D2B9]/85">/ 04</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -241,7 +241,7 @@ const HomeServices = () => {
                 type="button"
                 onClick={previousService}
                 aria-label="Service précédent"
-                className="flex size-10 items-center justify-center rounded-full border border-white/10 text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white hover:text-[#111111]"
+                className="flex size-10 items-center justify-center rounded-full border border-[#E6D2B9]/55 text-[#E6D2B9]/85 transition-all duration-300 hover:border-[#E6D2B9] hover:bg-[#E6D2B9] hover:text-[#351909]"
               >
                 ←
               </button>
@@ -250,7 +250,7 @@ const HomeServices = () => {
                 type="button"
                 onClick={nextService}
                 aria-label="Service suivant"
-                className="flex size-10 items-center justify-center rounded-full border border-white/10 text-white/50 transition-all duration-300 hover:border-white/30 hover:bg-white hover:text-[#111111]"
+                className="flex size-10 items-center justify-center rounded-full border border-[#E6D2B9]/55 text-[#E6D2B9]/85 transition-all duration-300 hover:border-[#E6D2B9] hover:bg-[#E6D2B9] hover:text-[#351909]"
               >
                 →
               </button>
