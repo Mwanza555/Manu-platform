@@ -3,10 +3,14 @@ import { Link, useParams } from "react-router-dom";
 
 import Container from "../../../components/ui/Container";
 import ResponsiveImage from "../../../components/ui/ResponsiveImage";
-import { projects } from "../../../data";
+import { projects as demoProjects } from "../../../data";
+import { realProjects } from "../../../data/portfolio/realProjects";
 
 const ProjectPage = () => {
   const { slug } = useParams();
+  const projects = demoProjects.some((project) => project.slug === slug)
+    ? demoProjects
+    : realProjects;
   const projectIndex = projects.findIndex((project) => project.slug === slug);
   const project = projects[projectIndex];
 
@@ -74,7 +78,7 @@ const ProjectPage = () => {
             alt={project.gallery[0]?.alt ?? project.title}
             loading="eager"
             pictureClassName="block w-full"
-            className="aspect-[3/2] w-full object-cover"
+            className={project.demo ? "aspect-[3/2] w-full object-cover" : "mx-auto block h-auto w-full max-w-[800px]"}
           />
         </Container>
       </section>
