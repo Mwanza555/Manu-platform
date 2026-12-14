@@ -4,17 +4,14 @@ import Container from "../ui/Container";
 
 const expressions = [
   {
-    number: "01",
     title: "L’identité",
     description: "pose les repères qui rendent votre univers reconnaissable.",
   },
   {
-    number: "02",
     title: "L’événement",
     description: "leur donne une expression forte dans un moment précis.",
   },
   {
-    number: "03",
     title: "Le contenu",
     description: "les fait vivre au fil de vos prises de parole.",
   },
@@ -27,25 +24,13 @@ const ServicesUnity = () => {
       className="scroll-mt-20 overflow-hidden bg-[#e9e8e3] px-3 py-20 text-[#351909] sm:px-4 sm:py-24 md:py-28"
     >
       <Container>
-        <div className="flex items-center justify-between gap-6 border-b border-[#351909]/15 pb-5">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#883F1E]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
-              Une seule direction
-            </span>
-          </div>
-          <span className="text-[10px] font-medium tracking-[0.18em] text-[#351909]/75">
-            06
-          </span>
-        </div>
-
-        <div className="grid gap-8 pb-14 pt-11 sm:pb-20 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-20">
+        <div className="grid gap-6 pb-9 sm:pb-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-20">
           <motion.h2
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: "easeOut" }}
-            className="max-w-[830px] text-[clamp(3rem,6.4vw,6.9rem)] font-semibold leading-[0.88] tracking-[-0.075em]"
+            className="max-w-[830px] text-[clamp(2.5rem,5.4vw,5.5rem)] font-semibold leading-[0.88] tracking-[-0.075em]"
           >
             Une direction.
             <span className="block text-[#351909]/75">
@@ -77,27 +62,14 @@ const ServicesUnity = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: "easeOut" }}
-          className="border-t border-[#351909]/15"
         >
-          <div className="flex items-center justify-between gap-6 py-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#351909]/75">
-            <span>Le même langage visuel</span>
-            <span>Trois expressions</span>
-          </div>
-
           <div className="grid border-t border-[#351909]/15 lg:grid-cols-3">
             {expressions.map((expression, index) => (
               <div
-                key={expression.number}
-                className={`relative border-b border-[#351909]/15 py-8 lg:min-h-[240px] lg:border-b-0 lg:py-9 ${index === 0 ? "lg:pr-9" : "lg:border-l lg:border-[#351909]/15 lg:pl-9"} ${index === 1 ? "lg:pr-9" : ""}`}
+                key={expression.title}
+                className={`relative border-b border-[#351909]/15 py-8 lg:border-b-0 lg:py-9 ${index === 0 ? "lg:pr-9" : "lg:border-l lg:border-[#351909]/15 lg:pl-9"} ${index === 1 ? "lg:pr-9" : ""}`}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-[3px] left-0 size-[5px] rounded-full bg-[#883F1E] lg:left-9"
-                />
-                <span className="text-[10px] font-semibold tracking-[0.18em] text-[#351909]/75">
-                  {expression.number} / 03
-                </span>
-                <h3 className="mt-9 text-[clamp(2rem,3.2vw,3.7rem)] font-medium leading-none tracking-[-0.06em]">
+                <h3 className="text-[clamp(1.8rem,3vw,3rem)] font-medium leading-none tracking-[-0.06em]">
                   {expression.title}
                 </h3>
                 <p className="mt-4 max-w-sm text-sm leading-7 text-[#351909]/85 sm:text-base sm:leading-8">
@@ -108,9 +80,6 @@ const ServicesUnity = () => {
           </div>
         </motion.div>
 
-        <p className="mt-7 text-right text-[10px] font-semibold uppercase tracking-[0.18em] text-[#351909]/75">
-          À composer selon le besoin, jamais par automatisme.
-        </p>
       </Container>
     </section>
   );

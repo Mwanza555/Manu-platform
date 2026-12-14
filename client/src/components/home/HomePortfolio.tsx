@@ -1,112 +1,35 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { realProjects } from "../../data/portfolio/realProjects";
+import type { Project } from "../../types/project";
 import Container from "../ui/Container";
 import ResponsiveImage from "../ui/ResponsiveImage";
 
-type GalleryItem = {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  href: string;
-  image: {
-    basePath: string;
-    widths: number[];
-    width: number;
-    height: number;
-  };
+const previewDescriptions: Record<string, string> = {
+  uzima: "Identité visuelle déclinée sur les vêtements, les étiquettes et les emballages.",
+  "i-tech": "Visuels et signalétique pour le lancement d’I-TECH.",
+  webtrade: "Un logotype et ses déclinaisons, du numérique à l’imprimé.",
+  "yimatey-online": "Une identité en bleu, du logotype aux supports de communication.",
+  africatech: "Une planche d’identité réunissant logo, couleurs et applications.",
 };
 
-const galleryItems: GalleryItem[] = [
-  {
-    id: "01",
-    title: "Identité visuelle",
-    subtitle: "Aperçu temporaire — Identité visuelle",
-    description:
-      "Une identité pensée pour donner au projet une présence claire, forte et cohérente.",
-    href: "/portfolio/identite-visuelle",
-    image: {
-      basePath: "/media/portfolio/project-01",
-      widths: [480, 960, 1600],
-      width: 1600,
-      height: 1745,
-    },
-  },
-  {
-    id: "02",
-    title: "Univers de marque",
-    subtitle: "Aperçu temporaire — Exploration visuelle",
-    description:
-      "Un langage visuel capable de rendre la marque reconnaissable et mémorable.",
-    href: "/portfolio",
-    image: {
-      basePath: "/media/services/identite-visuelle",
-      widths: [480, 768, 1200],
-      width: 1200,
-      height: 1800,
-    },
-  },
-  {
-    id: "03",
-    title: "Composition graphique",
-    subtitle: "Aperçu temporaire — Design graphique",
-    description:
-      "Des compositions conçues pour hiérarchiser le message et attirer l’attention.",
-    href: "/portfolio",
-    image: {
-      basePath: "/media/services/design-graphique",
-      widths: [480, 768, 1200],
-      width: 1200,
-      height: 1800,
-    },
-  },
-  {
-    id: "04",
-    title: "Communication visuelle",
-    subtitle: "Aperçu temporaire — Communication visuelle",
-    description:
-      "Une communication cohérente, du support numérique aux formats imprimés.",
-    href: "/portfolio",
-    image: {
-      basePath: "/media/services/communication",
-      widths: [480, 768, 1200],
-      width: 1200,
-      height: 1801,
-    },
-  },
-  {
-    id: "05",
-    title: "Direction créative",
-    subtitle: "Aperçu temporaire — Direction créative",
-    description:
-      "Une direction visuelle commune pour donner du caractère à chaque point de contact.",
-    href: "/portfolio",
-    image: {
-      basePath: "/media/services/direction-artistique",
-      widths: [480, 768, 1200],
-      width: 1200,
-      height: 1800,
-    },
-  },
-];
-
 const cardPositions: Record<number, string> = {
-  [-2]: "left-[-20%] top-[92px] h-[250px] w-[58%] opacity-0 md:left-[-12%] md:top-[min(118px,12svh)] md:h-[min(260px,32svh)] md:w-[min(28%,22svh)] lg:left-[calc(50%-min(43%,61svh))] lg:top-[min(136px,14svh)] lg:h-[min(250px,31svh)] lg:w-[min(15%,22svh)] lg:opacity-55",
-  [-1]: "left-[-19%] top-[58px] h-[310px] w-[62%] opacity-55 md:left-[18%] md:top-[min(68px,7svh)] md:h-[min(370px,45svh)] md:w-[min(31%,34svh)] md:opacity-75 lg:left-[calc(50%-min(25%,36svh))] lg:h-[min(370px,44svh)] lg:w-[min(24%,34svh)]",
-  0: "left-1/2 top-0 h-[410px] w-[82%] opacity-100 md:h-[min(480px,57svh)] md:w-[min(46%,50svh)] lg:h-[min(500px,57svh)] lg:w-[min(34%,49svh)]",
-  1: "left-[119%] top-[58px] h-[310px] w-[62%] opacity-55 md:left-[82%] md:top-[min(68px,7svh)] md:h-[min(370px,45svh)] md:w-[min(31%,34svh)] md:opacity-75 lg:left-[calc(50%+min(25%,36svh))] lg:h-[min(370px,44svh)] lg:w-[min(24%,34svh)]",
-  2: "left-[120%] top-[92px] h-[250px] w-[58%] opacity-0 md:left-[112%] md:top-[min(118px,12svh)] md:h-[min(260px,32svh)] md:w-[min(28%,22svh)] lg:left-[calc(50%+min(43%,61svh))] lg:top-[min(136px,14svh)] lg:h-[min(250px,31svh)] lg:w-[min(15%,22svh)] lg:opacity-55",
+  [-2]: "left-[-20%] top-24 opacity-0 [--card-scale:0.52] lg:left-[8%] lg:opacity-50",
+  [-1]: "left-[-3%] top-12 opacity-60 [--card-scale:0.76] md:left-[16%] lg:left-[25%]",
+  0: "left-1/2 top-0 opacity-100 [--card-scale:1]",
+  1: "left-[103%] top-12 opacity-60 [--card-scale:0.76] md:left-[84%] lg:left-[75%]",
+  2: "left-[120%] top-24 opacity-0 [--card-scale:0.52] lg:left-[92%] lg:opacity-50",
 };
 
 const getRelativePosition = (index: number, activeIndex: number) => {
   let position =
-    (index - activeIndex + galleryItems.length) % galleryItems.length;
+    (index - activeIndex + realProjects.length) % realProjects.length;
 
-  if (position > Math.floor(galleryItems.length / 2)) {
-    position -= galleryItems.length;
+  if (position > Math.floor(realProjects.length / 2)) {
+    position -= realProjects.length;
   }
 
   return position;
@@ -116,40 +39,28 @@ const HomePortfolio = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const pointerStartX = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
-  const activeItem = galleryItems[activeIndex];
+  const activeItem = realProjects[activeIndex];
 
   const previousItem = () => {
     setActiveIndex((current) =>
-      current === 0 ? galleryItems.length - 1 : current - 1,
+      current === 0 ? realProjects.length - 1 : current - 1,
     );
   };
 
   const nextItem = () => {
     setActiveIndex((current) =>
-      current === galleryItems.length - 1 ? 0 : current + 1,
+      current === realProjects.length - 1 ? 0 : current + 1,
     );
   };
 
   return (
     <section
       id="portfolio"
+      aria-label="Portfolio"
       className="scroll-mt-24 overflow-hidden bg-[#E6D2B9] py-16 text-[#351909] sm:py-20 md:py-24"
     >
       <Container>
-        <div className="flex items-center justify-between gap-5">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#351909]/30" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
-              Portfolio
-            </span>
-          </div>
-
-          <span className="text-[10px] font-medium tracking-[0.16em] text-[#883F1E]">
-            {activeItem.id} / {String(galleryItems.length).padStart(2, "0")}
-          </span>
-        </div>
-
-        <div className="mt-7 min-h-[148px] sm:min-h-[164px]">
+        <div className="min-h-24 sm:min-h-28">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeItem.id}
@@ -162,14 +73,11 @@ const HomePortfolio = () => {
               }}
               className="text-center"
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
-                {activeItem.subtitle}
-              </p>
-              <h2 className="mx-auto mt-3 max-w-4xl text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.9] tracking-[-0.065em]">
+              <h2 className="mx-auto max-w-3xl text-[clamp(1.8rem,3.4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
                 {activeItem.title}
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-[#351909] sm:text-[15px]">
-                {activeItem.description}
+              <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#351909] sm:text-base">
+                {previewDescriptions[activeItem.slug] ?? activeItem.shortDescription}
               </p>
             </motion.div>
           </AnimatePresence>
@@ -202,17 +110,23 @@ const HomePortfolio = () => {
         onPointerCancel={() => {
           pointerStartX.current = null;
         }}
-        className="relative mx-auto mt-6 h-[430px] w-full max-w-[1500px] touch-pan-y outline-none sm:h-[450px] md:mt-8 md:h-[min(500px,57svh)] lg:h-[min(500px,57svh)]"
+        className="relative mx-auto mt-6 h-[var(--gallery-height)] w-full max-w-[1500px] touch-pan-y focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#351909] [--gallery-height:clamp(24rem,100vw,30rem)] md:mt-8 md:[--gallery-height:clamp(30rem,64svh,35rem)]"
       >
-        {galleryItems.map((item, index) => {
+        {realProjects.map((item, index) => {
           const position = getRelativePosition(index, activeIndex);
           const isActive = position === 0;
+          const { width, height } = item.responsiveCover;
+          const coverRatio = width / height;
 
           return (
             <motion.article
               key={item.id}
               layout={!reduceMotion}
               aria-hidden={!isActive}
+              style={{
+                aspectRatio: coverRatio,
+                width: `min(88%, calc(var(--gallery-height) * var(--card-scale) * ${coverRatio}))`,
+              }}
               className={`absolute -translate-x-1/2 overflow-hidden rounded-[24px] bg-[#E6D2B9] shadow-[0_24px_70px_rgba(53,25,9,0.12)] transition-all ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${cardPositions[position]} ${
                 isActive
                   ? "z-30 duration-700"
@@ -223,9 +137,9 @@ const HomePortfolio = () => {
             >
               {isActive ? (
                 <Link
-                  to={item.href}
+                  to={`/portfolio/${item.slug}`}
                   aria-label={`Voir le projet ${item.title}`}
-                  className="group block h-full w-full"
+                  className="block h-full w-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#351909]"
                 >
                   <GalleryImage item={item} active />
                 </Link>
@@ -235,7 +149,7 @@ const HomePortfolio = () => {
                   tabIndex={-1}
                   aria-label={`Afficher ${item.title}`}
                   onClick={() => setActiveIndex(index)}
-                  className="group block h-full w-full"
+                  className="block h-full w-full"
                 >
                   <GalleryImage item={item} />
                 </button>
@@ -246,7 +160,7 @@ const HomePortfolio = () => {
       </motion.div>
 
       <Container>
-        <div className="mt-4 flex flex-col items-center justify-between gap-7 border-t border-[#351909]/10 pt-6 sm:flex-row">
+        <div className="mt-4 flex flex-col items-center justify-between gap-5 pt-3 sm:flex-row">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -264,21 +178,24 @@ const HomePortfolio = () => {
             >
               <ArrowRight size={18} strokeWidth={1.6} />
             </button>
+            <span aria-live="polite" className="sr-only">{activeItem.title}</span>
           </div>
 
-          <Link
-            to="/portfolio"
-            className="group inline-flex items-center gap-3 text-sm font-semibold"
-          >
-            <span className="border-b border-[#883F1E] pb-1 transition-colors group-hover:border-[#351909]">
+          <div className="flex flex-wrap justify-center gap-2 sm:justify-end">
+            <Link
+              to={`/portfolio/${activeItem.slug}`}
+              aria-label={`Découvrir le projet ${activeItem.title}`}
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#351909] px-5 text-sm font-semibold text-[#E6D2B9] transition-colors hover:bg-[#883F1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909]"
+            >
+              Découvrir le projet
+            </Link>
+            <Link
+              to="/portfolio"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#351909]/55 px-5 text-sm font-semibold transition-colors hover:bg-[#351909] hover:text-[#E6D2B9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909]"
+            >
               Voir tout le portfolio
-            </span>
-            <ArrowUpRight
-              size={16}
-              strokeWidth={1.7}
-              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </Link>
+            </Link>
+          </div>
         </div>
       </Container>
     </section>
@@ -289,42 +206,25 @@ const GalleryImage = ({
   item,
   active = false,
 }: {
-  item: GalleryItem;
+  item: Project;
   active?: boolean;
 }) => (
   <>
     <ResponsiveImage
-      basePath={item.image.basePath}
-      widths={item.image.widths}
-      sizes="(min-width: 1024px) 34vw, (min-width: 768px) 46vw, 82vw"
-      alt={active ? item.title : ""}
-      width={item.image.width}
-      height={item.image.height}
+      basePath={item.responsiveCover.basePath}
+      widths={item.responsiveCover.widths}
+      sizes="(min-width: 768px) 560px, 88vw"
+      alt={active ? (item.gallery[0]?.alt ?? item.title) : ""}
+      width={item.responsiveCover.width}
+      height={item.responsiveCover.height}
       loading="lazy"
       draggable={false}
       pictureClassName="block h-full w-full"
-      className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
-        active ? "group-hover:scale-[1.025]" : "scale-105 grayscale-[20%]"
-      }`}
+      className={`h-full w-full object-cover ${active ? "" : "grayscale-[20%]"}`}
     />
 
-    <div
-      className={`absolute inset-0 transition-colors duration-700 ${
-        active
-          ? "bg-gradient-to-t from-black/45 via-transparent to-black/[0.04]"
-          : "bg-[#111111]/20 group-hover:bg-[#111111]/10"
-      }`}
-    />
-
-    {active && (
-      <>
-        <span className="absolute left-5 top-5 text-[10px] font-semibold tracking-[0.2em] text-white/75 drop-shadow-sm">
-          {item.id}
-        </span>
-        <span className="absolute bottom-5 right-5 flex size-11 items-center justify-center rounded-full bg-[#E6D2B9]/92 text-[#351909] shadow-sm backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
-          <ArrowUpRight size={18} strokeWidth={1.7} />
-        </span>
-      </>
+    {!active && (
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#111111]/20" />
     )}
   </>
 );

@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { socialLinks } from "../../data";
@@ -51,62 +50,31 @@ const ContactSocials = () => {
   return (
     <section
       aria-labelledby="contact-socials-title"
-      className="bg-[#f4f3ef] py-20 text-[#351909] sm:py-24 lg:py-28"
+      className="bg-[#E6D2B9] py-9 text-[#351909] sm:py-12"
     >
       <Container>
-        <div className="flex items-center justify-between gap-5 border-b border-[#351909]/15 pb-5">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#883F1E]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
-              En ligne
-            </span>
-          </div>
-          <span className="text-[10px] font-medium tracking-[0.16em] text-[#351909]/75">
-            02 / Contact
-          </span>
-        </div>
-
-        <div className="grid gap-10 pt-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:pt-16">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div>
             <h2
               id="contact-socials-title"
-              className="max-w-[560px] text-[clamp(2.9rem,5.4vw,5.8rem)] font-semibold leading-[0.9] tracking-[-0.07em]"
+              className="text-[clamp(1.5rem,3.2vw,2.4rem)] font-semibold leading-tight tracking-[-0.045em]"
             >
-              Restons
-              <span className="block text-[#351909]/75">en lien.</span>
+              Suivre mon travail
             </h2>
-            <p className="mt-6 max-w-[380px] text-sm leading-7 text-[#351909]/85 sm:text-base sm:leading-8">
-              Retrouvez Manu sur vos plateformes habituelles pour découvrir son
-              univers et poursuivre la conversation.
-            </p>
           </div>
 
-          <ul className="border-t border-[#351909]/15">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-7">
             {socialLinks.map((social) => (
-              <li
-                key={social.platform}
-                className="border-b border-[#351909]/15"
-              >
+              <li key={social.platform} className="max-w-full">
                 <a
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid min-h-24 grid-cols-[3rem_1fr_auto] items-center gap-3 py-4 transition-colors hover:text-[#883F1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909] sm:min-h-28 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-5"
+                  className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-base font-semibold leading-tight underline-offset-4 transition-colors hover:text-[#883F1E] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909]"
                   aria-label={`Ouvrir le profil ${social.label} de Manu dans un nouvel onglet`}
                 >
-                  <span className="flex size-11 items-center justify-center rounded-full border border-[#351909]/15 bg-white/75 text-[#351909] transition-colors group-hover:border-[#351909] group-hover:bg-[#351909] group-hover:text-[#E6D2B9] sm:size-12">
-                    <SocialIcon platform={social.platform} />
-                  </span>
-                  <span className="text-[clamp(1.65rem,3.2vw,3.4rem)] font-medium leading-none tracking-[-0.055em]">
-                    {social.label}
-                  </span>
-                  <span className="flex size-10 items-center justify-center rounded-full border border-[#351909]/25 transition-colors group-hover:border-[#351909] group-hover:bg-[#351909] group-hover:text-[#E6D2B9] sm:size-12">
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      size={19}
-                      strokeWidth={1.7}
-                    />
-                  </span>
+                  <SocialIcon platform={social.platform} />
+                  {social.label}
                 </a>
               </li>
             ))}

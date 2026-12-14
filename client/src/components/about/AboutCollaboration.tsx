@@ -1,147 +1,73 @@
-import { motion } from "framer-motion";
-
 import Container from "../ui/Container";
 
-const commitments = [
+const collaborationSteps = [
   {
-    number: "01",
-    title: "Écouter le contexte",
-    description:
-      "Comprendre votre projet, ses ambitions, ses contraintes et la perception que vous souhaitez construire.",
+    title: "Comprendre le projet",
+    description: "On clarifie ce que vous voulez transmettre, à qui vous vous adressez et les contraintes à respecter.",
   },
   {
-    number: "02",
-    title: "Expliquer les choix",
-    description:
-      "Présenter les raisons derrière chaque direction pour décider sur le sens, pas uniquement sur une préférence.",
+    title: "Choisir une direction",
+    description: "Je propose une piste visuelle et je vous explique mes choix. Vos retours nous aident à décider ensemble.",
   },
   {
-    number: "03",
-    title: "Structurer l’avancement",
-    description:
-      "Donner à chaque étape un objectif clair afin que les échanges restent simples et que le projet avance sereinement.",
-  },
-  {
-    number: "04",
-    title: "Construire avec vous",
-    description:
-      "Faire de votre connaissance du projet et de mon regard créatif une direction commune, juste et durable.",
+    title: "Affiner les visuels",
+    description: "Je développe la piste retenue et j’ajuste les visuels avec vous jusqu’à la version finale.",
   },
 ];
 
-const AboutCollaboration = () => {
-  return (
-    <section
-      id="collaboration"
-      className="scroll-mt-20 overflow-hidden bg-[#E6D2B9] px-3 py-16 text-[#E6D2B9] sm:px-4 sm:py-20 md:py-24"
-    >
-      <Container className="!px-0">
-        <div className="overflow-hidden rounded-[30px] bg-[#351909] px-6 py-8 shadow-[0_30px_90px_rgba(53,25,9,0.12)] sm:px-9 sm:py-10 lg:px-12 lg:py-12">
-          <div className="flex items-center justify-between gap-6 border-b border-[#E6D2B9]/10 pb-5">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#E6D2B9]/25" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6D2B9]/80">
-                Travailler ensemble
-              </span>
-            </div>
-
-            <span className="text-[10px] font-medium tracking-[0.18em] text-[#E6D2B9]/80">
-              05
-            </span>
-          </div>
-
-          <div className="grid gap-14 py-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-20 lg:py-16">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, ease: "easeOut" }}
-              className="flex flex-col justify-between"
-            >
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6D2B9]/80">
-                  L’expérience de collaboration
-                </p>
-
-                <h2 className="mt-6 max-w-3xl text-[clamp(3.1rem,5.7vw,6.2rem)] font-semibold leading-[0.87] tracking-[-0.07em]">
-                  Une collaboration proche,
-                  <span className="block text-[#E6D2B9]/65">un cadre clair.</span>
-                </h2>
-
-                <p className="mt-7 max-w-md text-sm leading-7 text-[#E6D2B9]/80 md:text-base md:leading-8">
-                  Vous restez impliqué dans les décisions sans avoir à porter
-                  seul la direction créative. Je vous guide, j’explique et je
-                  transforme les échanges en choix concrets.
-                </p>
-              </div>
-
-              <div className="mt-10 flex w-fit items-center gap-3 rounded-full border border-[#E6D2B9]/10 bg-[#E6D2B9]/[0.045] px-4 py-3">
-                <span className="size-2 rounded-full bg-[#E6D2B9]/65" />
-                <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#E6D2B9]/80">
-                  Dialogue continu
-                </span>
-              </div>
-            </motion.div>
-
-            <div className="border-t border-[#E6D2B9]/10">
-              {commitments.map((commitment, index) => (
-                <motion.article
-                  key={commitment.number}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: index * 0.06,
-                    ease: "easeOut",
-                  }}
-                  className="grid gap-4 border-b border-[#E6D2B9]/10 py-7 sm:grid-cols-[48px_0.8fr_1.2fr] sm:items-start sm:gap-6"
-                >
-                  <span className="text-[10px] font-semibold tracking-[0.2em] text-[#E6D2B9]/80">
-                    {commitment.number}
-                  </span>
-                  <h3 className="text-xl font-medium leading-tight tracking-[-0.035em] sm:text-2xl">
-                    {commitment.title}
-                  </h3>
-                  <p className="max-w-md text-sm leading-7 text-[#E6D2B9]/80">
-                    {commitment.description}
-                  </p>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="grid border-t border-[#E6D2B9]/10 pt-7 sm:grid-cols-2 sm:gap-10"
+const AboutCollaboration = () => (
+  <section
+    id="collaboration"
+    aria-labelledby="collaboration-title"
+    className="scroll-mt-24 bg-[#E6D2B9] px-5 py-16 text-[#351909] sm:px-8 md:py-24"
+  >
+    <Container className="!px-0">
+      <div className="overflow-hidden rounded-[28px] bg-[#351909] px-6 py-9 text-[#E6D2B9] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+        <header className="max-w-3xl">
+          <h2
+            id="collaboration-title"
+            className="max-w-[18ch] text-[clamp(2.25rem,5vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.055em]"
           >
-            <div className="border-b border-[#E6D2B9]/10 pb-6 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-10">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#E6D2B9]/80">
-                Votre rôle
-              </p>
-              <p className="mt-3 max-w-md text-sm leading-7 text-[#E6D2B9]/80">
-                Apporter la connaissance de votre projet, vos ambitions et vos
-                retours.
-              </p>
-            </div>
+            Comment on travaille ensemble.
+          </h2>
+          <p className="mt-5 max-w-prose text-base leading-relaxed sm:text-lg">
+            Vous connaissez votre projet. Je vous aide à lui donner une direction visuelle.
+          </p>
+        </header>
 
-            <div className="pt-6 sm:pl-0 sm:pt-0">
-              <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#E6D2B9]/80">
-                Mon rôle
+        <ol className="mt-9 grid gap-7 md:mt-12 md:grid-cols-3 md:gap-8 lg:gap-12">
+          {collaborationSteps.map((step) => (
+            <li
+              key={step.title}
+              className="min-w-0 border-t border-[#E6D2B9]/25 pt-4 sm:pt-5"
+            >
+              <h3 className="text-xl font-semibold leading-tight tracking-[-0.025em] lg:text-[1.5rem]">
+                {step.title}
+              </h3>
+              <p className="mt-3 max-w-[34ch] text-base leading-relaxed text-[#E6D2B9]/90">
+                {step.description}
               </p>
-              <p className="mt-3 max-w-md text-sm leading-7 text-[#E6D2B9]/80">
-                Donner une direction à cette matière et guider les décisions
-                jusqu’à un résultat cohérent.
-              </p>
-            </div>
-          </motion.div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <dl className="mx-2 mt-7 grid gap-5 sm:mx-10 sm:grid-cols-2 sm:gap-8 lg:mx-14">
+        <div>
+          <dt className="text-base font-semibold">Votre rôle</dt>
+          <dd className="mt-1 max-w-[36ch] text-base leading-relaxed">
+            Partager vos objectifs et réagir aux propositions.
+          </dd>
         </div>
-      </Container>
-    </section>
-  );
-};
+        <div>
+          <dt className="text-base font-semibold">Mon rôle</dt>
+          <dd className="mt-1 max-w-[36ch] text-base leading-relaxed">
+            Traduire vos besoins en choix graphiques et expliquer ces choix.
+          </dd>
+        </div>
+      </dl>
+    </Container>
+  </section>
+);
 
 export default AboutCollaboration;

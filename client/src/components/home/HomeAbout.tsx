@@ -43,12 +43,6 @@ const HomeAbout = () => {
               />
             </div>
 
-            {/* Élément graphique */}
-            <div className="absolute -bottom-5 -right-5 flex size-24 items-center justify-center rounded-full border border-[#351909]/10 bg-[#E6D2B9]/70 shadow-[0_15px_40px_rgba(53,25,9,0.08)] backdrop-blur-xl sm:size-28">
-              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#883F1E]">
-                Manu
-              </span>
-            </div>
           </motion.div>
 
           {/* Contenu */}
@@ -64,14 +58,6 @@ const HomeAbout = () => {
             }}
             className="flex flex-col justify-center"
           >
-            <div className="mb-8 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#351909]/30" />
-
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
-                À propos
-              </span>
-            </div>
-
             <h2 className="max-w-3xl text-[clamp(2.6rem,5vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.065em]">
               Une vision claire,
               <br />
@@ -86,8 +72,8 @@ const HomeAbout = () => {
               en un langage visuel juste, cohérent et facile à faire vivre.
             </p>
 
-            <div className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[#351909]/10 bg-[#351909]/10">
-              <div className="bg-[#E6D2B9] p-5 sm:p-6">
+            <div className="mt-10 grid max-w-xl grid-cols-2 gap-6">
+              <div className="min-w-0">
                 <p className="text-2xl font-semibold tracking-[-0.04em]">
                   Écoute
                 </p>
@@ -97,7 +83,7 @@ const HomeAbout = () => {
                 </p>
               </div>
 
-              <div className="bg-[#E6D2B9] p-5 sm:p-6">
+              <div className="min-w-0">
                 <p className="text-2xl font-semibold tracking-[-0.04em]">
                   Intention
                 </p>
@@ -110,11 +96,9 @@ const HomeAbout = () => {
 
             <Link
               to="/about"
-              className="group mt-9 inline-flex w-fit items-center gap-3 text-sm font-semibold"
+              className="mt-9 inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-[#351909]/55 px-5 text-sm font-semibold transition-colors hover:bg-[#351909] hover:text-[#E6D2B9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909]"
             >
-              <span className="border-b border-[#883F1E] pb-1 transition-colors group-hover:border-[#351909]">
-                En savoir plus sur mon approche
-              </span>
+              En savoir plus sur mon approche
             </Link>
           </motion.div>
         </div>

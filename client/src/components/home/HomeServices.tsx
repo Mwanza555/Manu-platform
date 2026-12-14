@@ -59,15 +59,7 @@ const HomeServices = () => {
         {/* En-tête */}
         <div className="mb-7 flex flex-col justify-between gap-5 md:mb-8 md:flex-row md:items-end">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-[#E6D2B9]/30" />
-
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6D2B9]/85">
-                Services
-              </span>
-            </div>
-
-            <h2 className="mt-4 max-w-2xl text-[clamp(2.7rem,5.5vw,5.5rem)] font-semibold leading-[0.88] tracking-[-0.07em]">
+            <h2 className="max-w-2xl text-[clamp(2.7rem,5.5vw,5.5rem)] font-semibold leading-[0.88] tracking-[-0.07em]">
               Ce que nous pouvons
               <br />
               <span className="text-[#E6D2B9]/65">construire ensemble.</span>
@@ -82,12 +74,6 @@ const HomeServices = () => {
 
         {/* Carousel */}
         <div className="relative">
-          {/* Ligne décorative */}
-          <div
-            aria-hidden="true"
-            className="absolute left-0 top-1/2 hidden h-px w-full bg-[#E6D2B9]/[0.07] md:block"
-          />
-
           <div className="relative mx-auto flex min-h-[370px] max-w-[1050px] items-center justify-center sm:min-h-[390px]">
             {/* Carte précédente */}
             <motion.div
@@ -164,20 +150,12 @@ const HomeServices = () => {
                     </motion.div>
 
                     <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-
-                    <span className="absolute left-5 top-5 text-[10px] font-medium tracking-[0.2em] text-white/70">
-                      {currentService.number} / 04
-                    </span>
                   </div>
 
                   {/* Texte */}
                   <div className="flex flex-col justify-between p-6 sm:p-8 md:p-9">
                     <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6D2B9]/85">
-                        Ce que je fais
-                      </span>
-
-                      <h3 className="mt-5 max-w-md text-[clamp(2rem,3.5vw,3.5rem)] font-medium leading-[0.9] tracking-[-0.06em]">
+                      <h3 className="max-w-md text-[clamp(2rem,3.5vw,3.5rem)] font-medium leading-[0.9] tracking-[-0.06em]">
                         {currentService.title}
                       </h3>
 
@@ -188,11 +166,9 @@ const HomeServices = () => {
 
                     <Link
                       to="/contact"
-                      className="group mt-7 inline-flex w-fit items-center gap-3 text-sm font-semibold"
+                      className="mt-7 inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-[#E6D2B9]/55 px-5 text-sm font-semibold transition-colors hover:bg-[#E6D2B9] hover:text-[#351909] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E6D2B9]"
                     >
-                      <span className="border-b border-[#E6D2B9]/25 pb-1 transition-colors group-hover:border-[#E6D2B9]">
-                        Discuter de ce besoin
-                      </span>
+                      Discuter de ce besoin
                     </Link>
                   </div>
                 </div>
@@ -227,13 +203,13 @@ const HomeServices = () => {
           </div>
 
           {/* Contrôles */}
-          <div className="relative z-30 mt-3 flex items-center justify-between border-t border-[#E6D2B9]/10 pt-3">
+          <div className="relative z-30 mt-3 flex items-center justify-between pt-3">
             <div className="flex items-center gap-2">
               <span className="text-xl font-medium tracking-[-0.04em]">
                 {currentService.number}
               </span>
 
-              <span className="text-xs text-[#E6D2B9]/85">/ 04</span>
+              <span className="text-xs text-[#E6D2B9]/85">/ {String(services.length).padStart(2, "0")}</span>
             </div>
 
             <div className="flex items-center gap-2">

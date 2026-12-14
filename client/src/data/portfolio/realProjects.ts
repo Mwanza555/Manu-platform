@@ -20,6 +20,7 @@ const project = (
   title: string,
   category: string,
   shortDescription: string,
+  description: string,
   gallery: ProjectImage[],
   height?: number,
 ): Project => ({
@@ -28,13 +29,29 @@ const project = (
   title,
   category,
   shortDescription,
-  description: shortDescription,
+  description,
   coverImage: "/media/portfolio/real/" + slug + "-1600.webp",
   responsiveCover: cover(slug, height),
-  gallery,
+  gallery: gallery.map((asset, index) => (
+    index > 0 && asset.src.startsWith("/portfolio/")
+      ? {
+          ...asset,
+          src: asset.src.replace("/portfolio/", "/media/portfolio/real/details/").replace(/\.png$/, ".webp"),
+        }
+      : asset
+  )),
   services: [category],
 });
 
+const africaTechDetail = (
+  alt: string, x: number, y: number, width: number, height: number,
+): ProjectImage => ({
+  src: "/media/portfolio/real/africatech-1600.webp",
+  alt,
+  detail: { x, y, width, height, sourceWidth: 768, sourceHeight: 989 },
+});
+
+// Textes provisoires à faire relire par Manu.
 // Descriptions limitées aux éléments observables, sans attribution de contexte
 // ou de résultats non communiqués. Les études historiques restent séparées.
 export const realProjects: Project[] = [
@@ -43,6 +60,7 @@ export const realProjects: Project[] = [
     "UZIMA Fashion",
     "Identité visuelle",
     "Une identité visuelle pour UZIMA Fashion, déclinée sur les vêtements, les étiquettes, le packaging et les supports de communication.",
+    "La planche de construction présente le signe UZIMA aux côtés d’une palette olive et beige. Les mises en situation montrent comment ce signe passe du vêtement aux étiquettes et au sac en toile, puis aux cartes et à l’affichage. Les supports changent, tandis que le signe et les couleurs permettent de reconnaître la marque.",
     [
       image("UZIMA", "U1.png", "Logotype UZIMA Fashion sur une scène de boutique aux tons olive"),
       image("UZIMA", "U6.png", "Construction du logotype UZIMA et présentation du concept"),
@@ -60,6 +78,7 @@ export const realProjects: Project[] = [
     "Lancement officiel I-TECH",
     "Communication événementielle",
     "Une série de supports pour le lancement I-TECH, associant visuels d'information et mises en situation de signalétique événementielle.",
+    "Le dossier réunit deux types de supports. Les fonds de scène et le roll-up montrent la signalétique du lancement. La bannière et les visuels sur la participation, les critères d’éligibilité et l’inscription transmettent les informations pratiques. Les mises en situation présentent également des versions en bleu et en magenta.",
     [
       artboard("LANCEMENT OFFICIEL I-TECH", "", "Fond de scène I-TECH bleu et blanc en mise en situation"),
       artboard("LANCEMENT OFFICIEL I-TECH", " copie 3", "Bannière bleue I-TECH"),
@@ -75,6 +94,7 @@ export const realProjects: Project[] = [
     "WebTrade",
     "Identité visuelle",
     "Un univers graphique violet articulé autour du logotype WebTrade, présenté à travers ses variantes et plusieurs applications numériques et imprimées.",
+    "Les planches montrent la construction géométrique du signe et les variantes du logotype sur fond clair, sombre et violet. Les mises en situation sur téléphone, affiche suspendue et support translucide montrent comment le signe peut s’intégrer à des formats différents.",
     [
       image("WEB TRADE", "WT 10.png", "Logotype WebTrade sur une silhouette graphique violette"),
       image("WEB TRADE", "WT 1.png", "Construction géométrique du signe WebTrade"),
@@ -93,6 +113,7 @@ export const realProjects: Project[] = [
     "YIMATEY Online",
     "Identité visuelle",
     "Une identité visuelle aux nuances de bleu, comprenant un système de logotypes, une palette, une typographie et des déclinaisons sur plusieurs supports.",
+    "La présentation réunit une planche de concept, deux compositions du logotype et plusieurs variantes de couleurs. La palette bleue et la typographie Benzin servent de repères communs. Les mises en situation montrent le signe sur un téléphone, une casquette et un visuel de présentation des services.",
     [
       artboard("YIMATEY", "", "Logotype YIMATEY Online sur fond graphique bleu"),
       artboard("YIMATEY", " copie 7", "Planche de présentation du concept du logo"),
@@ -112,8 +133,12 @@ export const realProjects: Project[] = [
     "AfricaTech",
     "Présentation d'identité",
     "Une planche de présentation de l'identité AfricaTech, réunissant signe graphique, couleurs et mises en situation sur différents supports.",
+    "La planche rassemble le logotype AfricaTech Innovations, un signe inspiré de la silhouette du continent africain et une palette associant bleu nuit, magenta et blanc. Elle présente aussi l’identité sur une enseigne, des vêtements et des accessoires. Les détails ci-dessous sont des agrandissements de cette même planche.",
     [
       image("MOCKUP AFRICATECH", "MOCKUP AFRICATECH.png", "Planche AfricaTech avec logotype, palette, enseigne, vêtements et autres applications"),
+      africaTechDetail("Détail du logotype AfricaTech Innovations", 20, 18, 732, 263),
+      africaTechDetail("Détail du signe et de la palette AfricaTech", 20, 284, 277, 418),
+      africaTechDetail("Détail de l’enseigne AfricaTech en situation", 301, 554, 451, 247),
     ], 2060,
   ),
 ];

@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import type { Project } from "../../types/project";
@@ -29,7 +28,7 @@ const PortfolioGallery = ({ projects }: PortfolioGalleryProps) => (
               (reverse
                 ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
                 : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]") +
-              (index > 0 ? " mt-12 border-t border-[#351909]/15 pt-12 lg:mt-20 lg:pt-20" : "")}
+              (index > 0 ? " mt-14 lg:mt-24" : "")}
           >
             <div className={"min-w-0 w-full " +
               (reverse ? "lg:col-start-2 lg:row-start-1 " : "") +
@@ -52,10 +51,8 @@ const PortfolioGallery = ({ projects }: PortfolioGalleryProps) => (
             </div>
 
             <div className={"min-w-0 max-w-[470px] " + (reverse ? "lg:col-start-1 lg:row-start-1" : "")}>
-              <p className="flex items-baseline gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#883F1E] sm:text-sm">
-                <span className="tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                <span aria-hidden="true">/</span>
-                <span>{project.category}</span>
+              <p className="text-sm font-semibold text-[#883F1E]">
+                {project.category}
               </p>
               <h2
                 id={project.slug + "-title"}
@@ -69,10 +66,9 @@ const PortfolioGallery = ({ projects }: PortfolioGalleryProps) => (
               <Link
                 to={"/portfolio/" + project.slug}
                 aria-label={"Découvrir le projet " + project.title}
-                className="mt-6 inline-flex min-h-12 w-fit max-w-full items-center justify-center gap-3 rounded-full bg-[#351909] px-6 py-3 text-sm font-semibold text-[#E6D2B9] transition-colors hover:bg-[#883F1E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909] motion-reduce:transition-none"
+                className="mt-6 inline-flex min-h-12 w-fit max-w-full items-center justify-center rounded-full bg-[#351909] px-6 py-3 text-sm font-semibold text-[#E6D2B9] transition-colors hover:bg-[#351909]/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909] motion-reduce:transition-none"
               >
                 Découvrir le projet
-                <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </article>

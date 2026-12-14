@@ -8,7 +8,7 @@ export const homeHero: HomeHeroContent = {
   description:
     "J’aide les marques et les projets ambitieux à transformer leurs idées en identités visuelles claires, cohérentes et mémorables.",
   primaryCta: {
-    label: "Découvrir les projets →",
+    label: "Découvrir les projets",
     href: "/portfolio",
   },
   secondaryCta: {

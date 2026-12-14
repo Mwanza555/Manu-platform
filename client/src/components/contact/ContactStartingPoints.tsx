@@ -25,54 +25,34 @@ const ContactStartingPoints = () => {
   return (
     <section
       aria-labelledby="contact-starting-points-title"
-      className="bg-[#e9e7e1] py-20 text-[#351909] sm:py-24 lg:py-28"
+      className="bg-[#f4f3ef] py-14 text-[#351909] sm:py-20"
     >
       <Container>
-        <div className="flex items-center justify-between gap-5 border-b border-[#351909]/15 pb-5">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-[#883F1E]" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#883F1E]">
-              Votre point de départ
-            </span>
-          </div>
-          <span className="text-[10px] font-medium tracking-[0.16em] text-[#351909]/75">
-            03 / Contact
-          </span>
-        </div>
-
-        <div className="grid gap-7 pb-12 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-20 lg:pb-16 lg:pt-16">
+        <div className="mb-7 max-w-[610px] sm:mb-9">
           <h2
             id="contact-starting-points-title"
-            className="max-w-[770px] text-[clamp(2.9rem,5.8vw,6.2rem)] font-semibold leading-[0.9] tracking-[-0.07em]"
+            className="text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.05em]"
           >
-            Parlons de ce qui
-            <span className="block text-[#351909]/75">vous anime.</span>
+            De quoi peut-on parler ?
           </h2>
-          <p className="max-w-[430px] text-sm leading-7 text-[#351909]/85 sm:text-base sm:leading-8 lg:justify-self-end">
-            Il n’est pas nécessaire d’arriver avec un brief complet. Une idée,
-            un objectif ou une question suffisent pour commencer.
+          <p className="mt-3 text-base leading-relaxed text-[#351909]/85 sm:text-lg">
+            Une idée, un objectif ou une question suffisent pour commencer.
           </p>
         </div>
 
-        <ol className="grid gap-10 lg:grid-cols-3 lg:gap-8">
-          {startingPoints.map((point, index) => (
-            <li
-              key={point.category}
-              className="flex flex-col border-t border-[#351909]/25 pt-5 sm:pt-6"
-            >
-              <div className="flex items-center justify-between gap-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#883F1E]">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span className="text-right">{point.category}</span>
-              </div>
-              <h3 className="mt-12 max-w-[350px] text-[clamp(1.9rem,2.8vw,3rem)] font-medium leading-[1.02] tracking-[-0.055em] lg:mt-16">
+        <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
+          {startingPoints.map((point) => (
+            <li key={point.category} className="min-w-0 rounded-[24px] bg-[#e9e7e1] p-6 lg:p-7">
+              <p className="text-sm font-semibold text-[#883F1E]">{point.category}</p>
+              <h3 className="mt-3 text-[clamp(1.4rem,2.6vw,2rem)] font-semibold leading-tight tracking-[-0.045em]">
                 {point.question}
               </h3>
-              <p className="mt-5 max-w-[350px] text-sm leading-7 text-[#351909]/85 sm:text-base sm:leading-8">
+              <p className="mt-3 max-w-[34ch] text-base leading-relaxed text-[#351909]/85">
                 {point.detail}
               </p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Container>
     </section>
   );

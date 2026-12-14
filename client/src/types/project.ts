@@ -30,4 +30,12 @@ export interface ProjectImage {
   src: string;
   alt: string;
   caption?: string;
+  detail?: {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    sourceWidth: number;
+    sourceHeight: number;
+  };
 }
