@@ -1,0 +1,131 @@
+.portfolio-v3 {
+  background: var(--manu-paper);
+  color: var(--manu-ink);
+}
+
+.portfolio-v3 :is(h1, h2) {
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.06em;
+}
+
+.portfolio-v3 [id] { scroll-margin-top: 5.5rem; }
+
+.portfolio-v3-hero {
+  background: #100905 url("/media/manu-v3/fond-hero.jpeg") center 55% / cover no-repeat;
+  color: var(--manu-paper);
+}
+
+.portfolio-v3-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.4rem, 5vw, 4rem);
+  padding-block: clamp(6.3rem, 10.6vw, 9rem) clamp(2.75rem, 5.9vw, 5.2rem);
+}
+
+.portfolio-v3-label {
+  color: var(--manu-copper-light);
+  font-size: clamp(.92rem, 1.45vw, 1.08rem);
+  font-weight: 700;
+}
+
+.portfolio-v3-hero h1 {
+  margin-top: clamp(.75rem, 1.45vw, 1.35rem);
+  font-size: clamp(2.8rem, 7vw, 6.1rem);
+}
+
+.portfolio-v3-hero em {
+  font-family: var(--manu-expressive);
+  font-size: 1.1em;
+  font-weight: 400;
+}
+
+.portfolio-v3-intro {
+  max-width: 23rem;
+  color: #f5eae1;
+  font-size: clamp(1rem, 1.8vw, 1.32rem);
+  line-height: 1.5;
+}
+
+.portfolio-v3-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5.2vw, 4.8rem) clamp(1.5rem, 4vw, 3.8rem);
+  padding-block: clamp(1.45rem, 3vw, 2.5rem) clamp(2.1rem, 4.3vw, 4.1rem);
+}
+
+.portfolio-v3-project { min-width: 0; }
+
+.portfolio-v3-cover {
+  overflow: hidden;
+  aspect-ratio: 1.3;
+  background: #e6e6e2;
+}
+
+.portfolio-v3-cover picture {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  height: 100%;
+  margin-inline: auto;
+}
+
+.portfolio-v3-cover img { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+#uzima .portfolio-v3-cover { background: #dedfcd; }
+#i-tech .portfolio-v3-cover { background: #e5e8ee; }
+#webtrade .portfolio-v3-cover { background: #e6dbee; }
+#yimatey-online .portfolio-v3-cover { background: #dce7ef; }
+
+.portfolio-v3-project-copy { margin-top: clamp(.9rem, 1.5vw, 1.3rem); }
+.portfolio-v3-category { color: var(--manu-muted); font-size: .9rem; font-weight: 700; line-height: 1.35; }
+.portfolio-v3-project h2 { margin-top: .3rem; font-size: clamp(2.05rem, 3.95vw, 3.9rem); overflow-wrap: anywhere; }
+#i-tech h2 { font-size: clamp(1.85rem, 3.35vw, 3.3rem); }
+.portfolio-v3-summary { max-width: 27rem; margin-top: .95rem; color: var(--manu-muted); line-height: 1.45; font-size: clamp(1rem, 1.55vw, 1.16rem); }
+.portfolio-v3-project-link { margin-top: .9rem; }
+
+.portfolio-v3-closing { background: #090806; color: var(--manu-paper); }
+.portfolio-v3-closing-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.7rem, 6.1vw, 5.5rem);
+}
+.portfolio-v3-closing h2 { font-size: clamp(2.4rem, 4.9vw, 4.75rem); }
+.portfolio-v3-closing .manu-button { min-height: 3rem; justify-self: center; padding-inline: 1.6rem; }
+
+@media (min-width: 768px) {
+  #africatech.portfolio-v3-project {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    align-items: center;
+    gap: clamp(1.75rem, 6.2vw, 6rem);
+  }
+  #africatech .portfolio-v3-cover { aspect-ratio: 1.24; }
+  #africatech .portfolio-v3-project-copy { margin-top: 0; }
+  #africatech h2 { font-size: clamp(2.8rem, 5.9vw, 5.75rem); }
+  #africatech .portfolio-v3-summary { font-size: clamp(1rem, 1.8vw, 1.3rem); }
+}
+
+@media (max-width: 767px) {
+  .portfolio-v3-desktop-detail { display: none; }
+  .portfolio-v3-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; padding-block: 6.1rem 2.65rem; }
+  .portfolio-v3-hero h1 { font-size: clamp(2.3rem, 11.8vw, 4.35rem); }
+  .portfolio-v3-intro { max-width: 22rem; }
+  .portfolio-v3-gallery { grid-template-columns: minmax(0, 1fr); gap: 1.85rem; }
+  .portfolio-v3-cover { aspect-ratio: 1.12; border-radius: 1rem; }
+  .portfolio-v3-cover picture { overflow: hidden; border-radius: .7rem; }
+  .portfolio-v3-project h2 { font-size: clamp(1.95rem, 8.85vw, 3.4rem); }
+  #i-tech h2 { font-size: clamp(1.55rem, 7.1vw, 2.8rem); }
+  .portfolio-v3-summary { max-width: 19rem; margin-top: .8rem; }
+  .portfolio-v3-closing-inner { grid-template-columns: minmax(0, 1fr); gap: 2.3rem; }
+  .portfolio-v3-closing h2 { max-width: 18ch; font-size: clamp(2rem, 8.7vw, 3.4rem); }
+  .portfolio-v3-closing .manu-button { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-v3-hero-inner > * { animation: manu-home-appear .55s var(--manu-ease) both; }
+  .portfolio-v3-hero-inner > :last-child { animation-delay: .06s; }
+}

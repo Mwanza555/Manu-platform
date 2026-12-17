@@ -1,85 +1,17 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-import Container from "../ui/Container";
-
-const steps = [
-  {
-    number: "01",
-    title: "Comprendre",
-    description:
-      "Nous clarifions votre contexte, vos objectifs et la perception que votre marque doit créer.",
-  },
-  {
-    number: "02",
-    title: "Définir",
-    description:
-      "Je construis une direction créative capable de guider chaque décision visuelle du projet.",
-  },
-  {
-    number: "03",
-    title: "Donner forme",
-    description:
-      "La direction retenue devient un univers cohérent, reconnaissable et prêt à être déployé.",
-  },
-];
-
-const HomeProcess = () => {
-  return (
-    <section className="bg-[color-mix(in_srgb,#E6D2B9_92%,#883F1E)] px-3 py-20 text-[#351909] sm:px-4 sm:py-24 md:py-28">
-      <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
-        >
-          <div className="flex flex-col justify-between gap-7 md:flex-row md:items-end">
-            <div>
-              <h2 className="max-w-3xl text-[clamp(2.8rem,6vw,6rem)] font-semibold leading-[0.88] tracking-[-0.07em]">
-                De l’idée à une
-                <br />
-                <span className="text-[#883F1E]">direction claire.</span>
-              </h2>
-            </div>
-
-            <p className="max-w-sm text-sm leading-7 text-[#351909] md:text-right">
-              Une collaboration structurée pour avancer avec intention, prendre
-              les bonnes décisions et construire un résultat cohérent.
-            </p>
-          </div>
-
-          <div className="mt-14 grid overflow-hidden rounded-[26px] border border-[#351909]/10 bg-[#351909]/10 md:mt-16 md:grid-cols-3 md:gap-px">
-            {steps.map((step) => (
-              <article
-                key={step.number}
-                className="min-h-56 border-b border-[#351909]/10 bg-[#E6D2B9] p-7 last:border-b-0 sm:p-8 md:border-b-0"
-              >
-                <span className="text-[10px] font-semibold tracking-[0.2em] text-[#883F1E]">
-                  {step.number}
-                </span>
-                <h3 className="mt-10 text-3xl font-medium tracking-[-0.05em]">
-                  {step.title}
-                </h3>
-                <p className="mt-4 max-w-sm text-sm leading-7 text-[#351909]">
-                  {step.description}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-9 flex justify-end">
-            <Link
-              to="/contact"
-              className="inline-flex min-h-11 w-fit items-center justify-center rounded-full border border-[#351909]/55 px-5 text-sm font-semibold transition-colors hover:bg-[#351909] hover:text-[#E6D2B9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909]"
-            >
-              Discuter de votre projet
-            </Link>
-          </div>
-        </motion.div>
-      </Container>
-    </section>
-  );
-};
+const HomeProcess = () => (
+  <section className="home-approach manu-shell" data-home-reveal aria-labelledby="approche-titre">
+    <div>
+      <p className="home-label">Mon approche</p>
+      <h2 id="approche-titre">Le design <br className="home-desktop-detail" />commence par <br className="home-desktop-detail" />une intention.</h2>
+    </div>
+    <div className="home-approach-copy">
+      <p>Comprendre la marque, son public et ses ambitions avant de créer.</p>
+      <p className="home-desktop-detail">Chaque choix visuel répond à une intention : donner du sens, de la cohérence et une personnalité à votre marque.</p>
+      <Link className="manu-button manu-button-black" to="/about#collaboration">Découvrir mon approche</Link>
+    </div>
+  </section>
+);
 
 export default HomeProcess;

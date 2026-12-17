@@ -1,8 +1,9 @@
 import type { Project, ProjectImage } from "../../types/project";
 
-const image = (folder: string, file: string, alt: string): ProjectImage => ({
+const image = (folder: string, file: string, alt: string, caption?: string): ProjectImage => ({
   src: "/portfolio/" + encodeURIComponent(folder) + "/" + encodeURIComponent(file),
   alt,
+  caption,
 });
 
 const artboard = (folder: string, suffix: string, alt: string) =>
@@ -63,14 +64,14 @@ export const realProjects: Project[] = [
     "La planche de construction présente le signe UZIMA aux côtés d’une palette olive et beige. Les mises en situation montrent comment ce signe passe du vêtement aux étiquettes et au sac en toile, puis aux cartes et à l’affichage. Les supports changent, tandis que le signe et les couleurs permettent de reconnaître la marque.",
     [
       image("UZIMA", "U1.png", "Logotype UZIMA Fashion sur une scène de boutique aux tons olive"),
-      image("UZIMA", "U6.png", "Construction du logotype UZIMA et présentation du concept"),
-      image("UZIMA", "U2.png", "Palette chromatique olive et beige"),
-      image("UZIMA", "U3.png", "Vêtement vert olive portant le signe UZIMA"),
+      image("UZIMA", "U6.png", "Construction du logotype UZIMA et présentation du concept", "Construction du logotype"),
+      image("UZIMA", "U2.png", "Palette chromatique olive et beige", "Palette olive et beige"),
+      image("UZIMA", "U3.png", "Vêtement vert olive portant le signe UZIMA", "Le signe sur un vêtement"),
       image("UZIMA", "U4.png", "Déclinaisons des étiquettes UZIMA"),
-      image("UZIMA", "U5.png", "Sac en toile aux couleurs UZIMA"),
-      image("UZIMA", "U7.png", "Première mise en situation d'affichage UZIMA"),
-      image("UZIMA", "U8.png", "Seconde mise en situation d'affichage UZIMA"),
-      image("UZIMA", "U9.png", "Cartes UZIMA sur fond minéral"),
+      image("UZIMA", "U5.png", "Sac en toile aux couleurs UZIMA", "Sac en toile"),
+      image("UZIMA", "U7.png", "Affiche UZIMA présentant un vêtement", "Affichage · vêtement"),
+      image("UZIMA", "U8.png", "Affiche typographique UZIMA", "Affichage · visuel typographique"),
+      image("UZIMA", "U9.png", "Cartes UZIMA sur fond minéral", "Cartes UZIMA"),
     ],
   ),
   project(

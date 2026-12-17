@@ -1,80 +1,60 @@
 import { Link } from "react-router-dom";
 
 import type { Project } from "../../types/project";
-import Container from "../ui/Container";
 import ResponsiveImage from "../ui/ResponsiveImage";
+
+const summaries: Partial<Record<string, string>> = {
+  uzima: "Une identité déclinée sur les vêtements, les étiquettes et le packaging.",
+  "i-tech": "Visuels d’information et signalétique pour le lancement officiel.",
+  webtrade: "Un logotype et ses applications sur des supports numériques et imprimés.",
+  "yimatey-online": "Un système de logotypes, une palette bleue et une typographie.",
+  africatech: "Une planche qui réunit le signe, la palette et leurs déclinaisons sur plusieurs supports.",
+};
 
 type PortfolioGalleryProps = {
   projects: Project[];
 };
 
 const PortfolioGallery = ({ projects }: PortfolioGalleryProps) => (
-  <section
-    id="selection"
-    aria-label="Réalisations"
-    className="scroll-mt-24 bg-[#f4f3ef] py-8 text-[#351909] sm:py-12 lg:py-14"
-  >
-    <Container>
-      {projects.map((project, index) => {
-        const reverse = index % 2 === 1;
-        const square = project.responsiveCover.height === project.responsiveCover.width;
+  <section id="selection" className="manu-shell portfolio-v3-gallery" aria-label="Réalisations">
+    {projects.map((project, index) => {
+      const { basePath, widths, width, height } = project.responsiveCover;
 
-        return (
-          <article
-            key={project.id}
-            id={project.slug}
-            aria-labelledby={project.slug + "-title"}
-            className={"grid scroll-mt-28 items-center gap-6 lg:gap-14 xl:gap-16 " +
-              (reverse
-                ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-                : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]") +
-              (index > 0 ? " mt-14 lg:mt-24" : "")}
-          >
-            <div className={"min-w-0 w-full " +
-              (reverse ? "lg:col-start-2 lg:row-start-1 " : "") +
-              (square ? "max-w-[620px]" : "max-w-[540px]") +
-              (reverse ? " lg:justify-self-end" : "")}>
-              <ResponsiveImage
-                basePath={project.responsiveCover.basePath}
-                widths={project.responsiveCover.widths}
-                width={project.responsiveCover.width}
-                height={project.responsiveCover.height}
-                sizes={square
-                  ? "(min-width: 1280px) 620px, (min-width: 1024px) 55vw, (min-width: 680px) 620px, calc(100vw - 56px)"
-                  : "(min-width: 1100px) 540px, (min-width: 1024px) 55vw, (min-width: 600px) 540px, calc(100vw - 56px)"}
-                alt={project.gallery[0]?.alt ?? project.title}
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : undefined}
-                pictureClassName="block w-full"
-                className="block h-auto w-full"
-              />
-            </div>
+      return (
+        <article
+          key={project.id}
+          id={project.slug}
+          aria-labelledby={`${project.slug}-title`}
+          className="portfolio-v3-project"
+        >
+          <div className="portfolio-v3-cover">
+            <ResponsiveImage
+              basePath={basePath}
+              widths={widths}
+              width={width}
+              height={height}
+              sizes="(max-width: 767px) 80vw, (max-width: 1480px) 42vw, 620px"
+              alt={project.gallery[0]?.alt ?? project.title}
+              loading={index < 2 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : undefined}
+            />
+          </div>
 
-            <div className={"min-w-0 max-w-[470px] " + (reverse ? "lg:col-start-1 lg:row-start-1" : "")}>
-              <p className="text-sm font-semibold text-[#883F1E]">
-                {project.category}
-              </p>
-              <h2
-                id={project.slug + "-title"}
-                className="mt-4 text-[clamp(2.1rem,4.2vw,3.375rem)] font-semibold leading-[1.04] tracking-[-0.045em]"
-              >
-                {project.title}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed sm:text-lg">
-                {project.shortDescription}
-              </p>
-              <Link
-                to={"/portfolio/" + project.slug}
-                aria-label={"Découvrir le projet " + project.title}
-                className="mt-6 inline-flex min-h-12 w-fit max-w-full items-center justify-center rounded-full bg-[#351909] px-6 py-3 text-sm font-semibold text-[#E6D2B9] transition-colors hover:bg-[#351909]/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#351909] motion-reduce:transition-none"
-              >
-                Découvrir le projet
-              </Link>
-            </div>
-          </article>
-        );
-      })}
-    </Container>
+          <div className="portfolio-v3-project-copy">
+            <p className="portfolio-v3-category">{project.category}</p>
+            <h2 id={`${project.slug}-title`}>{project.title}</h2>
+            <p className="portfolio-v3-summary">{summaries[project.slug] ?? project.shortDescription}</p>
+            <Link
+              to={`/portfolio/${project.slug}`}
+              aria-label={`Découvrir le projet ${project.title}`}
+              className="manu-button manu-button-black portfolio-v3-project-link"
+            >
+              Découvrir le projet
+            </Link>
+          </div>
+        </article>
+      );
+    })}
   </section>
 );
 
